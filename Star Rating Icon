@@ -1,0 +1,13 @@
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        HStack {
+            Image(systemName: "star.fill")
+            Image(systemName: "star.fill")
+            Image(systemName: "star.fill")
+        }
+        .foregroundColor(.yellow)
+        .font(.largeTitle)
+    }
+}
