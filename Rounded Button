@@ -1,0 +1,13 @@
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        Button("Submit") {
+            print("Submitted")
+        }
+        .padding()
+        .background(.blue)
+        .foregroundColor(.white)
+        .cornerRadius(10)
+    }
+}
