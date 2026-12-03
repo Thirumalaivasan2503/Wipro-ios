@@ -1,0 +1,29 @@
+import SwiftUI
+
+struct ContentView: View {
+    @State private var name = ""
+    @State private var email = ""
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("Create Account")
+                .font(.largeTitle)
+                .bold()
+
+            TextField("Enter Name", text: $name)
+                .textFieldStyle(.roundedBorder)
+
+            TextField("Enter Email", text: $email)
+                .textFieldStyle(.roundedBorder)
+
+            Button("Register") {
+                print("Welcome \(name)")
+            }
+            .padding()
+            .background(Color.green)
+            .foregroundColor(.white)
+            .cornerRadius(10)
+        }
+        .padding()
+    }
+}
