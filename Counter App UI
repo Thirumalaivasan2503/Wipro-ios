@@ -1,0 +1,28 @@
+import SwiftUI
+
+struct ContentView: View {
+    @State private var count = 0
+
+    var body: some View {
+        VStack(spacing: 25) {
+            Text("Counter App")
+                .font(.largeTitle)
+                .bold()
+
+            Text("\(count)")
+                .font(.system(size: 50))
+
+            HStack {
+                Button("-") {
+                    count -= 1
+                }
+
+                Button("+") {
+                    count += 1
+                }
+            }
+            .font(.largeTitle)
+        }
+        .padding()
+    }
+}
