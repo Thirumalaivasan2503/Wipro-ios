@@ -1,0 +1,31 @@
+import SwiftUI
+
+struct ContentView: View {
+    @State private var showSheet = false
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("Sheet Example")
+                .font(.title)
+
+            Button("Open Sheet") {
+                showSheet = true
+            }
+        }
+        .sheet(isPresented: $showSheet) {
+            SecondView()
+        }
+    }
+}
+
+struct SecondView: View {
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("Second Screen")
+                .font(.largeTitle)
+
+            Text("This is a sheet view")
+        }
+        .padding()
+    }
+}
