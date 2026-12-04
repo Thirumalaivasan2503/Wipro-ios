@@ -1,0 +1,24 @@
+import SwiftUI
+
+struct ContentView: View {
+    @State private var count = 0
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("Parent: \(count)")
+
+            CounterView(count: $count)
+        }
+        .padding()
+    }
+}
+
+struct CounterView: View {
+    @Binding var count: Int
+
+    var body: some View {
+        Button("Increase") {
+            count += 1
+        }
+    }
+}
