@@ -1,0 +1,35 @@
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack(spacing: 20) {
+            ProfileCard(name: "Vasan", role: "Developer")
+            ProfileCard(name: "Arun", role: "Designer")
+            ProfileCard(name: "Kumar", role: "Student")
+        }
+        .padding()
+    }
+}
+
+struct ProfileCard: View {
+    let name: String
+    let role: String
+
+    var body: some View {
+        VStack(spacing: 10) {
+            Image(systemName: "person.circle.fill")
+                .font(.large)
+                .foregroundColor(.blue)
+
+            Text(name)
+                .font(.headline)
+
+            Text(role)
+                .foregroundColor(.gray)
+        }
+        .frame(maxWidth: .infinity)
+        .padding()
+        .background(Color.blue.opacity(0.1))
+        .cornerRadius(15)
+    }
+}
