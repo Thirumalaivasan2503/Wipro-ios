@@ -1,0 +1,35 @@
+import SwiftUI
+
+struct ContentView: View {
+    @State private var task = ""
+    @State private var tasks: [String] = []
+
+    var body: some View {
+        NavigationStack {
+            VStack {
+                HStack {
+                    TextField("Enter a task", text: $task)
+                        .textFieldStyle(.roundedBorder)
+
+                    Button("Add") {
+                        if !task.isEmpty {
+                            tasks.append(task)
+                            task = ""
+                        }
+                    }
+                }
+                .padding()
+
+                List {
+                    ForEach(tasks, id: \.self) { item in
+                        Text(item)
+                    }
+                    .onDelete { indexSet in
+                        tasks.remove(atOffsets: indexSet)
+                    }
+                }
+            }
+            .navigationTitle("My Tasks")
+        }
+    }
+}
