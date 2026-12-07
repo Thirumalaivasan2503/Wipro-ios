@@ -1,0 +1,27 @@
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("My Dashboard")
+                .font(.title)
+                .bold()
+
+            Text("Welcome Back!")
+                .font(.headline)
+
+            Text("Keep learning and growing every day.")
+                .foregroundColor(.gray)
+
+            Button("Explore") {
+                print("Explore Clicked")
+            }
+        }
+        .padding(20)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.blue.opacity(0.12))
+        .cornerRadius(20)
+        .shadow(radius: 5)
+        .padding()
+    }
+}
