@@ -1,0 +1,24 @@
+class BankAccount {
+    var balance: Double
+
+    init(balance: Double) {
+        self.balance = balance
+    }
+
+    func deposit(amount: Double) {
+        balance += amount
+    }
+
+    func withdraw(amount: Double) {
+        if amount <= balance {
+            balance -= amount
+        }
+    }
+}
+
+let account = BankAccount(balance: 5000)
+
+account.deposit(amount: 2000)
+account.withdraw(amount: 1000)
+
+print("Balance:", account.balance)
